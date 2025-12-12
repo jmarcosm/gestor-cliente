@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/clientes_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa: 
+    hibernate:
+      ddl-auto:  validate
+    show-sql: true
+
+logging:
+  level:
+    root: INFO
+    com.jamrcos.gestor.cliente: DEBUG
+    org.springframework.security: DEBUG

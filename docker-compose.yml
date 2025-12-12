@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: clientes-mysql
+    environment: 
+      MYSQL_ROOT_PASSWORD:  root
+      MYSQL_DATABASE: clientes_db
+      MYSQL_USER:  cliente_user
+      MYSQL_PASSWORD:  cliente_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - clientes-network
+    healthcheck:
+      test:  ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: clientes-app
+    environment:
+      SPRING_PROFILE: prod
+      DATABASE_URL: jdbc:mysql://mysql:3306/clientes_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+      DATABASE_USERNAME: cliente_user
+      DATABASE_PASSWORD: cliente_pass
+      JWT_SECRET: ${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      JWT_EXPIRATION: 86400000
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - clientes-network
+    restart: unless-stopped
+
+volumes: 
+  mysql_data:
+    driver: local
+
+networks:
+  clientes-network:
+    driver: bridge
