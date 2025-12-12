@@ -5,10 +5,17 @@ spring:
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
   
-  jpa: 
+  jpa:
     hibernate:
-      ddl-auto:  validate
+      ddl-auto: validate
     show-sql: true
+
+  # Kafka local configuration
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      properties:
+        spring.json.trusted.packages: com.jamrcos.gestor.cliente.event
 
 logging:
   level:

@@ -1,5 +1,5 @@
 spring:
-  datasource: 
+  datasource:
     url: ${DATABASE_URL:jdbc:mysql://localhost:3306/clientes_db}
     username: ${DATABASE_USERNAME:root}
     password: ${DATABASE_PASSWORD:root}
@@ -11,10 +11,24 @@ spring:
   
   jpa:
     hibernate:
-      ddl-auto:  validate
+      ddl-auto: validate
     show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+
+  # Kafka production configuration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:cliente-management-prod-group}
+      properties:
+        spring.json.trusted.packages: com.jamrcos.gestor.cliente.event
 
 logging:
   level:
-    root:  WARN
+    root: WARN
+    com.jamrcos.gestor.cliente: INFO
+    org.springframework.kafka: INFO
     com.empresa.clientes: INFO
